@@ -1,0 +1,941 @@
+{
+    "version": "1.0.0",
+    "timestamp": "2026-01-28T08:10:30.108Z",
+    "canvasConfig": {
+        "width": 1920,
+        "height": 1080,
+        "backgroundColor": "#191919",
+        "name": "大屏可视化",
+        "backgroundType": "color",
+        "chartTheme": {
+            "type": "preset",
+            "presetName": "purple"
+        }
+    },
+    "components": [
+        {
+            "id": "component_1769483242875_muosjvd1g",
+            "type": "layoutThreeColumn",
+            "name": "layoutThreeColumn_1768890847325",
+            "props": {
+                "layoutConfig": {
+                    "direction": "vertical"
+                }
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 1
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "650f48ad-03ee-4908-8be2-307ee9eb2e35",
+            "cellIndex": 0
+        },
+        {
+            "id": "component_1769483242875_vywv5v2gk",
+            "type": "layoutTwoColumn",
+            "name": "layoutTwoColumn_1768890858211",
+            "props": {
+                "layoutConfig": {
+                    "direction": "vertical",
+                    "cells": [
+                        {
+                            "flex": 2
+                        }
+                    ]
+                }
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 2
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "650f48ad-03ee-4908-8be2-307ee9eb2e35",
+            "cellIndex": 1
+        },
+        {
+            "id": "component_1769483242875_35qjsiug5",
+            "type": "layoutThreeColumn",
+            "name": "layoutThreeColumn_1768890876411",
+            "props": {
+                "layoutConfig": {
+                    "direction": "vertical"
+                }
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 3
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "650f48ad-03ee-4908-8be2-307ee9eb2e35",
+            "cellIndex": 2
+        },
+        {
+            "id": "component_1769483242875_w7oirwmxj",
+            "type": "layoutThreeColumn",
+            "name": "layoutThreeColumn_1768890968688",
+            "props": {
+                "layoutConfig": {
+                    "cells": [
+                        null,
+                        {
+                            "flex": 1.5
+                        }
+                    ]
+                }
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 4
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "f7e7b695-2dce-445c-a9fa-40ed9c906cd6",
+            "cellIndex": 1
+        },
+        {
+            "id": "component_1769483242875_dgrloa7vk",
+            "type": "layoutThreeColumn",
+            "name": "layoutThreeColumn_1768890990604",
+            "props": {
+                "layoutConfig": {
+                    "direction": "vertical"
+                }
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 5
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "component_1769483242875_w7oirwmxj",
+            "cellIndex": 0
+        },
+        {
+            "id": "component_1769483242875_abl676zr5",
+            "type": "layoutTwoColumn",
+            "name": "layoutTwoColumn_1768890997863",
+            "props": {
+                "layoutConfig": {
+                    "direction": "vertical",
+                    "cells": [
+                        {
+                            "flex": 2
+                        }
+                    ]
+                }
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 6
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "component_1769483242875_w7oirwmxj",
+            "cellIndex": 1
+        },
+        {
+            "id": "component_1769483242875_gvlsw3psk",
+            "type": "layoutThreeColumn",
+            "name": "layoutThreeColumn_1768891012908",
+            "props": {
+                "layoutConfig": {
+                    "direction": "vertical"
+                }
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 7
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "component_1769483242875_w7oirwmxj",
+            "cellIndex": 2
+        },
+        {
+            "id": "component_1769483242875_7kqxxse4b",
+            "type": "singleBarChart",
+            "name": "singleBarChart_1768891051306",
+            "props": {
+                "_themeUpdateTimestamp": 1769052702429
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 8
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "component_1769483242875_dgrloa7vk",
+            "cellIndex": 1
+        },
+        {
+            "id": "component_1769483242875_lgn57qlpn",
+            "type": "halfPieChart",
+            "name": "halfPieChart_1768891052695",
+            "props": {
+                "_themeUpdateTimestamp": 1769052702429
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 9
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "component_1769483242875_dgrloa7vk",
+            "cellIndex": 2
+        },
+        {
+            "id": "component_1769483242875_f6mwn091h",
+            "type": "doubleBarChart",
+            "name": "doubleBarChart_1768891055753",
+            "props": {
+                "_themeUpdateTimestamp": 1769052702429
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 10
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "component_1769483242875_gvlsw3psk",
+            "cellIndex": 1
+        },
+        {
+            "id": "component_1769483242875_gx0ynq66m",
+            "type": "halfPieChart",
+            "name": "halfPieChart_1768891061230",
+            "props": {
+                "_themeUpdateTimestamp": 1769052702429
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 11
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "component_1769483242875_gvlsw3psk",
+            "cellIndex": 2
+        },
+        {
+            "id": "component_1769483242875_at5zekl06",
+            "type": "mapChart",
+            "name": "mapChart_1768891093614",
+            "props": {
+                "_themeUpdateTimestamp": 1769052702429
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 12
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "component_1769483242875_abl676zr5",
+            "cellIndex": 0
+        },
+        {
+            "id": "component_1769483242875_fpxxfdfjr",
+            "type": "doubleLineChart",
+            "name": "doubleLineChart_1768891261095",
+            "props": {
+                "_themeUpdateTimestamp": 1769052702429
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 13
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "component_1769483242875_gvlsw3psk",
+            "cellIndex": 0
+        },
+        {
+            "id": "component_1769483242875_ja83hlfj0",
+            "type": "layoutTwoColumn",
+            "name": "layoutTwoColumn_1768891328906",
+            "props": {},
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 14
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "component_1769483242875_abl676zr5",
+            "cellIndex": 1
+        },
+        {
+            "id": "component_1769483242875_4ypntp6yl",
+            "type": "funnelChart",
+            "name": "funnelChart_1768891334798",
+            "props": {
+                "_themeUpdateTimestamp": 1769052702429
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 15
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "component_1769483242875_ja83hlfj0",
+            "cellIndex": 1
+        },
+        {
+            "id": "component_1769483242875_np02p2rok",
+            "type": "radarChart",
+            "name": "radarChart_1768891337427",
+            "props": {
+                "_themeUpdateTimestamp": 1769052702429
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 16
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "component_1769483242875_ja83hlfj0",
+            "cellIndex": 0
+        },
+        {
+            "id": "component_1769483242875_gt5akxr89",
+            "type": "borderBox2",
+            "name": "borderBox2_1768891717208",
+            "props": {},
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 17
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "component_1769483242875_dgrloa7vk",
+            "cellIndex": 0
+        },
+        {
+            "id": "component_1769483242875_fdv49w927",
+            "type": "pieChart",
+            "name": "pieChart_1768892436939",
+            "props": {
+                "dataSource": {
+                    "type": "mock"
+                },
+                "pieData": [
+                    {
+                        "value": 1048,
+                        "name": "搜索引擎"
+                    },
+                    {
+                        "value": 735,
+                        "name": "直接访问"
+                    },
+                    {
+                        "value": 580,
+                        "name": "邮件营销"
+                    },
+                    {
+                        "value": 484,
+                        "name": "联盟广告"
+                    },
+                    {
+                        "value": 300,
+                        "name": "视频广告"
+                    }
+                ],
+                "pieConfig": {
+                    "radius": [
+                        "0%",
+                        "70%"
+                    ],
+                    "center": [
+                        "50%",
+                        "50%"
+                    ],
+                    "roseType": false,
+                    "borderRadius": 0,
+                    "borderWidth": 0,
+                    "borderColor": "#000",
+                    "label": {
+                        "show": true,
+                        "position": "outside",
+                        "color": "#fff",
+                        "fontSize": 12,
+                        "formatter": "{b}: {d}%"
+                    },
+                    "labelLine": {
+                        "show": true,
+                        "length": 10,
+                        "length2": 10,
+                        "lineStyle": {
+                            "color": "#fff",
+                            "width": 1
+                        }
+                    },
+                    "itemStyle": {
+                        "shadowBlur": 0,
+                        "shadowColor": "rgba(0,0,0,0.5)"
+                    }
+                },
+                "_themeUpdateTimestamp": 1769052702429
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 19
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "component_1769483242875_gt5akxr89",
+            "cellIndex": 0
+        },
+        {
+            "id": "component_1769483242875_s39g7d9pb",
+            "type": "layoutThreeColumn",
+            "name": "layoutThreeColumn_1768893644547",
+            "props": {},
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "zIndex": 20
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "45d022f5-9e73-4d24-b20f-2d28c38e0f07",
+            "cellIndex": 0
+        },
+        {
+            "id": "2629516e-99c6-418e-a521-5e3c30e37035",
+            "type": "layoutTwoColumn",
+            "name": "layoutTwoColumn_1769584825445",
+            "props": {
+                "layoutConfig": {
+                    "direction": "horizontal",
+                    "gap": 8,
+                    "cells": [
+                        {
+                            "flex": 1
+                        },
+                        {
+                            "flex": 1
+                        }
+                    ]
+                }
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 1920,
+                "height": 1080,
+                "backgroundColor": "transparent"
+            },
+            "visible": true,
+            "locked": false
+        },
+        {
+            "id": "1f7b9cfc-18a0-4aac-9976-568de5447f9a",
+            "type": "layoutTwoColumn",
+            "name": "layoutTwoColumn_1769584845951",
+            "props": {},
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "2629516e-99c6-418e-a521-5e3c30e37035",
+            "cellIndex": 0
+        },
+        {
+            "id": "756a6721-1a29-4c1a-b0e3-3e4efcae10d1",
+            "type": "layoutTwoColumn",
+            "name": "layoutTwoColumn_1769584860117",
+            "props": {
+                "layoutConfig": {
+                    "direction": "vertical",
+                    "cells": [
+                        {
+                            "flex": 1.5,
+                            "layoutMode": "fill"
+                        },
+                        {
+                            "layoutMode": "fill"
+                        }
+                    ]
+                }
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "1f7b9cfc-18a0-4aac-9976-568de5447f9a",
+            "cellIndex": 1
+        },
+        {
+            "id": "a76282c4-561d-4a0d-96a7-6893f474b0c9",
+            "type": "layoutTwoColumn",
+            "name": "layoutTwoColumn_1769584872531",
+            "props": {},
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "2629516e-99c6-418e-a521-5e3c30e37035",
+            "cellIndex": 1
+        },
+        {
+            "id": "9a947f99-af98-4efc-a563-6525aa8b201f",
+            "type": "layoutTwoColumn",
+            "name": "layoutTwoColumn_1769584874573",
+            "props": {
+                "layoutConfig": {
+                    "direction": "vertical",
+                    "cells": [
+                        {
+                            "flex": 2
+                        }
+                    ]
+                }
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "a76282c4-561d-4a0d-96a7-6893f474b0c9",
+            "cellIndex": 0
+        },
+        {
+            "id": "ba92f84f-3f00-40bc-876c-b203619acbdd",
+            "type": "layoutThreeColumn",
+            "name": "layoutThreeColumn_1769584881813",
+            "props": {
+                "layoutConfig": {
+                    "direction": "vertical"
+                }
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "a76282c4-561d-4a0d-96a7-6893f474b0c9",
+            "cellIndex": 1
+        },
+        {
+            "id": "7c2d9641-2282-4750-99ae-ae22cb6c3cb1",
+            "type": "singleLineChart",
+            "name": "singleLineChart_1769585225113",
+            "props": {
+                "dataSource": {
+                    "type": "mock"
+                },
+                "xAxisData": [
+                    "周一",
+                    "周二",
+                    "周三",
+                    "周四",
+                    "周五",
+                    "周六",
+                    "周日"
+                ],
+                "seriesData": [
+                    {
+                        "name": "访问量",
+                        "data": [
+                            120,
+                            132,
+                            101,
+                            134,
+                            90,
+                            230,
+                            210
+                        ]
+                    }
+                ]
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 400,
+                "height": 300,
+                "backgroundColor": "rgba(0,0,0,0.3)"
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "3d6263f3-590b-42cf-bcf3-688f383c2fd8",
+            "cellIndex": 0
+        },
+        {
+            "id": "31302592-af2c-46bc-8930-706fb44fc79c",
+            "type": "pieChart",
+            "name": "pieChart_1769585268134",
+            "props": {
+                "dataSource": {
+                    "type": "mock"
+                },
+                "pieData": [
+                    {
+                        "value": 1048,
+                        "name": "搜索引擎"
+                    },
+                    {
+                        "value": 735,
+                        "name": "直接访问"
+                    },
+                    {
+                        "value": 580,
+                        "name": "邮件营销"
+                    },
+                    {
+                        "value": 484,
+                        "name": "联盟广告"
+                    },
+                    {
+                        "value": 300,
+                        "name": "视频广告"
+                    }
+                ],
+                "pieConfig": {
+                    "radius": [
+                        "0%",
+                        "70%"
+                    ],
+                    "center": [
+                        "50%",
+                        "50%"
+                    ],
+                    "roseType": false,
+                    "borderRadius": 0,
+                    "borderWidth": 0,
+                    "borderColor": "#000",
+                    "label": {
+                        "show": true,
+                        "position": "outside",
+                        "color": "#fff",
+                        "fontSize": 12,
+                        "formatter": "{b}: {d}%"
+                    },
+                    "labelLine": {
+                        "show": true,
+                        "length": 10,
+                        "length2": 10,
+                        "lineStyle": {
+                            "color": "#fff",
+                            "width": 1
+                        }
+                    },
+                    "itemStyle": {
+                        "shadowBlur": 0,
+                        "shadowColor": "rgba(0,0,0,0.5)"
+                    }
+                }
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 350,
+                "height": 300,
+                "backgroundColor": "rgba(0,0,0,0.3)"
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "3d6263f3-590b-42cf-bcf3-688f383c2fd8",
+            "cellIndex": 1
+        },
+        {
+            "id": "07c13053-635d-48af-8a08-da86caba1877",
+            "type": "layoutTwoColumn",
+            "name": "layoutTwoColumn_1769587800619",
+            "props": {
+                "layoutConfig": {
+                    "direction": "vertical",
+                    "cells": [
+                        {
+                            "layoutMode": "fill"
+                        },
+                        {
+                            "layoutMode": "fill"
+                        }
+                    ]
+                }
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "1f7b9cfc-18a0-4aac-9976-568de5447f9a",
+            "cellIndex": 0
+        },
+        {
+            "id": "0fedef39-7dd9-4549-a2ce-abe20d79c9a0",
+            "type": "singleLineChart",
+            "name": "singleLineChart_1769587810522",
+            "props": {
+                "dataSource": {
+                    "type": "mock"
+                },
+                "xAxisData": [
+                    "周一",
+                    "周二",
+                    "周三",
+                    "周四",
+                    "周五",
+                    "周六",
+                    "周日"
+                ],
+                "seriesData": [
+                    {
+                        "name": "访问量",
+                        "data": [
+                            120,
+                            132,
+                            101,
+                            134,
+                            90,
+                            230,
+                            210
+                        ]
+                    }
+                ]
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 400,
+                "height": 300,
+                "backgroundColor": "rgba(0,0,0,0.3)"
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "07c13053-635d-48af-8a08-da86caba1877",
+            "cellIndex": 0
+        },
+        {
+            "id": "98af9db9-16b5-42e0-bc3e-355e46a152cb",
+            "type": "doubleBarChart",
+            "name": "doubleBarChart_1769587812314",
+            "props": {
+                "dataSource": {
+                    "type": "mock"
+                },
+                "xAxisData": [
+                    "产品A",
+                    "产品B",
+                    "产品C",
+                    "产品D",
+                    "产品E"
+                ],
+                "seriesData": [
+                    {
+                        "name": "销售额",
+                        "data": [
+                            500,
+                            300,
+                            400,
+                            600,
+                            250
+                        ]
+                    },
+                    {
+                        "name": "利润",
+                        "data": [
+                            200,
+                            150,
+                            180,
+                            280,
+                            100
+                        ]
+                    }
+                ]
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 400,
+                "height": 300,
+                "backgroundColor": "rgba(0,0,0,0.3)"
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "07c13053-635d-48af-8a08-da86caba1877",
+            "cellIndex": 1
+        },
+        {
+            "id": "d6fa7406-5254-49b5-9d09-48ba36f24e0c",
+            "type": "gaugeChart",
+            "name": "gaugeChart_1769587818856",
+            "props": {
+                "singleData": 75,
+                "chartTitle": "完成率"
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 300,
+                "height": 300,
+                "backgroundColor": "rgba(0,0,0,0.3)"
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "756a6721-1a29-4c1a-b0e3-3e4efcae10d1",
+            "cellIndex": 0
+        },
+        {
+            "id": "641c8665-7487-4d77-a12a-2543d8dcceba",
+            "type": "halfPieChart",
+            "name": "halfPieChart_1769587826897",
+            "props": {
+                "dataSource": {
+                    "type": "mock"
+                },
+                "pieData": [
+                    {
+                        "value": 1048,
+                        "name": "搜索引擎"
+                    },
+                    {
+                        "value": 735,
+                        "name": "直接访问"
+                    },
+                    {
+                        "value": 580,
+                        "name": "邮件营销"
+                    },
+                    {
+                        "value": 484,
+                        "name": "联盟广告"
+                    },
+                    {
+                        "value": 300,
+                        "name": "视频广告"
+                    }
+                ],
+                "pieConfig": {
+                    "radius": [
+                        "40%",
+                        "70%"
+                    ],
+                    "center": [
+                        "50%",
+                        "70%"
+                    ],
+                    "roseType": false,
+                    "borderRadius": 0,
+                    "borderWidth": 0,
+                    "borderColor": "#000",
+                    "label": {
+                        "show": true,
+                        "position": "outside",
+                        "color": "#fff",
+                        "fontSize": 12,
+                        "formatter": "{b}: {d}%"
+                    },
+                    "labelLine": {
+                        "show": true,
+                        "length": 10,
+                        "length2": 10,
+                        "lineStyle": {
+                            "color": "#fff",
+                            "width": 1
+                        }
+                    },
+                    "itemStyle": {
+                        "shadowBlur": 0,
+                        "shadowColor": "rgba(0,0,0,0.5)"
+                    }
+                }
+            },
+            "style": {
+                "x": 0,
+                "y": 0,
+                "width": 350,
+                "height": 300,
+                "backgroundColor": "rgba(0,0,0,0.3)"
+            },
+            "visible": true,
+            "locked": false,
+            "parentId": "756a6721-1a29-4c1a-b0e3-3e4efcae10d1",
+            "cellIndex": 1
+        }
+    ],
+    "metadata": {
+        "name": "大屏可视化",
+        "description": "包含 32 个组件的可视化大屏项目",
+        "author": "Visualization Dashboard",
+        "componentCount": 32,
+        "canvasSize": "1920 × 1080"
+    }
+}
