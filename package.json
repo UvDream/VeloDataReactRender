@@ -1,8 +1,8 @@
 {
-  "name": "velo-data-react-renderer",
-  "version": "1.0.0",
+  "name": "velo-data-react-render",
+  "version": "0.0.1",
   "description": "A powerful data visualization renderer for React, supporting charts, 3D effects, and rich UI components",
-  "author": "Your Name",
+  "author": "ShutDown",
   "license": "MIT",
   "keywords": [
     "react",
@@ -64,10 +64,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/velo-data-react-renderer.git"
+    "url": "https://github.com/UvDream/velo-data-react-renderer.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/velo-data-react-renderer/issues"
+    "url": "https://github.com/UvDream/velo-data-react-renderer/issues"
   },
-  "homepage": "https://github.com/yourusername/velo-data-react-renderer#readme"
+  "homepage": "https://github.com/UvDream/velo-data-react-renderer#readme"
 }
