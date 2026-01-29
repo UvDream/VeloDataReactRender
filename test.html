@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>倒计时和边框组件测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            overflow: hidden;
+        }
+        #root {
+            width: 100vw;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="module">
+        import { VeloRenderer } from './dist/velo-data-react-renderer.es.js';
+        import { createRoot } from 'react-dom/client';
+        import React from 'react';
+
+        // 导入示例数据
+        const dashboardData = {
+            "canvasConfig": {
+                "name": "倒计时和边框演示",
+                "width": 1920,
+                "height": 1080,
+                "backgroundColor": "#0a0e27",
+                "backgroundType": "color"
+            },
+            "components": [
+                {
+                    "id": "countdown-1",
+                    "type": "flipCountdown",
+                    "name": "倒计时组件",
+                    "visible": true,
+                    "locked": false,
+                    "style": {
+                        "x": 560,
+                        "y": 100,
+                        "width": 800,
+                        "height": 200,
+                        "zIndex": 1
+                    },
+                    "props": {
+                        "countdownMode": "duration",
+                        "countdownDuration": 86400,
+                        "showDays": true,
+                        "showHours": true,
+                        "showMinutes": true,
+                        "showSeconds": true,
+                        "cardWidth": 80,
+                        "cardHeight": 100,
+                        "cardColorType": "gradient",
+                        "cardGradientStart": "#667eea",
+                        "cardGradientEnd": "#764ba2",
+                        "textColor": "#ffffff",
+                        "labelColor": "#8b95c9",
+                        "showLabels": true,
+                        "separator": ":"
+                    }
+                },
+                {
+                    "id": "border-1",
+                    "type": "borderBox1",
+                    "name": "边框样式1",
+                    "visible": true,
+                    "locked": false,
+                    "style": {
+                        "x": 100,
+                        "y": 400,
+                        "width": 500,
+                        "height": 300,
+                        "zIndex": 1
+                    },
+                    "props": {
+                        "glowColor": "#00d4ff",
+                        "cornerSize": 30,
+                        "animationDuration": 3000,
+                        "content": "科技边框样式1\\n四角装饰",
+                        "color": "#ffffff",
+                        "fontSize": 18
+                    }
+                }
+            ]
+        };
+
+        const container = document.getElementById('root');
+        const root = createRoot(container);
+        root.render(React.createElement(VeloRenderer, { data: dashboardData }));
+    </script>
+</body>
+</html>

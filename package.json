@@ -23,7 +23,10 @@
       "require": "./dist/velo-data-react-renderer.umd.js",
       "types": "./dist/index.d.ts"
     },
-    "./dist/velo-data-react-renderer.css": "./dist/velo-data-react-renderer.css"
+    "./dist/style.css": "./dist/velo-data-react-render.css",
+    "./dist/velo-data-react-render.css": "./dist/velo-data-react-render.css",
+    "./dist/velo-data-react-renderer.css": "./dist/velo-data-react-render.css",
+    "./style.css": "./dist/velo-data-react-render.css"
   },
   "files": [
     "dist",

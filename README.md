@@ -295,13 +295,105 @@ interface ComponentItem {
 
 ### 装饰组件
 
-- `borderBox1/2/3` - 科技边框
-- `decoration1/2` - 装饰元素
+#### 边框组件 (Border Box)
+
+提供三种科技感边框样式:
+
+**borderBox1** - 四角装饰边框
+```json
+{
+  "type": "borderBox1",
+  "props": {
+    "glowColor": "#00d4ff",      // 边框发光颜色
+    "cornerSize": 30,            // 角落装饰大小
+    "animationDuration": 3000,   // 动画时长(毫秒)
+    "content": "内容文本",        // 显示的文本
+    "color": "#ffffff",          // 文字颜色
+    "fontSize": 18               // 文字大小
+  }
+}
+```
+
+**borderBox2** - 流光边框
+```json
+{
+  "type": "borderBox2",
+  "props": {
+    "glowColor": "#00ff88",
+    "cornerSize": 30,
+    "animationDuration": 4000,
+    "content": "流光效果边框"
+  }
+}
+```
+
+**borderBox3** - 双线科技边框
+```json
+{
+  "type": "borderBox3",
+  "props": {
+    "glowColor": "#ff6b6b",
+    "cornerSize": 30,
+    "animationDuration": 2500,
+    "content": "双线边框"
+  }
+}
+```
+
+#### 倒计时组件 (Flip Countdown)
+
+翻牌式倒计时组件，支持两种模式:
+
+**目标时间模式**
+```json
+{
+  "type": "flipCountdown",
+  "props": {
+    "countdownMode": "target",           // 模式: target(目标时间) 或 duration(时长)
+    "targetDate": "2026-12-31T23:59:59", // 目标日期时间
+    "showDays": true,                    // 显示天数
+    "showHours": true,                   // 显示小时
+    "showMinutes": true,                 // 显示分钟
+    "showSeconds": true,                 // 显示秒数
+    "cardWidth": 80,                     // 卡片宽度
+    "cardHeight": 100,                   // 卡片高度
+    "cardColorType": "gradient",         // 卡片颜色类型: solid(纯色) 或 gradient(渐变)
+    "cardGradientStart": "#667eea",      // 渐变起始色
+    "cardGradientEnd": "#764ba2",        // 渐变结束色
+    "textColor": "#ffffff",              // 数字颜色
+    "labelColor": "#8b95c9",             // 标签颜色
+    "showLabels": true,                  // 显示标签(天/时/分/秒)
+    "separator": ":"                     // 分隔符
+  }
+}
+```
+
+**时长模式**
+```json
+{
+  "type": "flipCountdown",
+  "props": {
+    "countdownMode": "duration",
+    "countdownDuration": 86400,          // 倒计时时长(秒)
+    "showDays": true,
+    "showHours": true,
+    "showMinutes": true,
+    "showSeconds": false,
+    "cardColorType": "solid",
+    "cardSolidColor": "#1a1a2e",         // 纯色背景
+    "textColor": "#00ff88",
+    "separator": "-"
+  }
+}
+```
+
+#### 其他装饰组件
+
 - `gradientText` - 渐变文字
-- `flipCountdown` - 翻转倒计时
 - `futuristicTitle` - 科技标题
 - `fullscreenButton` - 全屏按钮
 - `customImageBorder` - 自定义图片边框
+- `decoration1/2` - 装饰元素
 
 ### 布局组件
 
@@ -314,6 +406,70 @@ interface ComponentItem {
 
 - `image` - 图片
 - `carousel` - 轮播图
+
+## 📖 组件使用示例
+
+### 完整示例: 倒计时和边框组合
+
+```tsx
+import { VeloRenderer } from 'velo-data-react-renderer'
+import 'velo-data-react-renderer/dist/velo-data-react-renderer.css'
+
+const dashboardData = {
+  canvasConfig: {
+    width: 1920,
+    height: 1080,
+    backgroundColor: '#0a0e27',
+    name: '倒计时大屏'
+  },
+  components: [
+    // 倒计时组件
+    {
+      id: 'countdown-1',
+      type: 'flipCountdown',
+      name: '新年倒计时',
+      visible: true,
+      locked: false,
+      style: { x: 560, y: 100, width: 800, height: 200, zIndex: 1 },
+      props: {
+        countdownMode: 'target',
+        targetDate: '2027-01-01T00:00:00',
+        showDays: true,
+        showHours: true,
+        showMinutes: true,
+        showSeconds: true,
+        cardColorType: 'gradient',
+        cardGradientStart: '#667eea',
+        cardGradientEnd: '#764ba2',
+        separator: ':'
+      }
+    },
+    // 边框组件
+    {
+      id: 'border-1',
+      type: 'borderBox1',
+      name: '数据容器',
+      visible: true,
+      locked: false,
+      style: { x: 100, y: 400, width: 500, height: 300, zIndex: 1 },
+      props: {
+        glowColor: '#00d4ff',
+        cornerSize: 30,
+        content: '实时数据监控',
+        fontSize: 20
+      }
+    }
+  ]
+}
+
+function App() {
+  return <VeloRenderer data={dashboardData} />
+}
+```
+
+查看更多示例: [examples/CountdownBorderExample.tsx](./examples/CountdownBorderExample.tsx)
+
+
 
 ## 🔧 高级用法
 

@@ -1,5 +1,14 @@
 import { Suspense, lazy, useState, useMemo, useEffect } from 'react'
 import { Button, Table } from 'antd'
+import {
+    SmileOutlined,
+    HeartOutlined,
+    CheckCircleOutlined,
+    WarningOutlined,
+    InfoCircleOutlined,
+    UserOutlined,
+} from '@ant-design/icons'
+import * as AntdIcons from '@ant-design/icons'
 import ReactECharts from 'echarts-for-react'
 import type { ComponentItem, CanvasConfig } from '../types'
 import { getCachedChartOption, getCalendarOption } from '../utils/chartOptions'
@@ -13,6 +22,21 @@ const WordCloudChart = lazy(() => import('./charts/WordCloudChart'))
 const ScrollRankList = lazy(() => import('./charts/ScrollRankList'))
 const CarouselList = lazy(() => import('./charts/CarouselList'))
 const Carousel = lazy(() => import('./charts/Carousel'))
+const FlipCountdown = lazy(() => import('./decorations/FlipCountdown'))
+const BorderBox1 = lazy(() => import('./decorations/BorderBox1'))
+const BorderBox2 = lazy(() => import('./decorations/BorderBox2'))
+const BorderBox3 = lazy(() => import('./decorations/BorderBox3'))
+const FuturisticTitle = lazy(() => import('./decorations/FuturisticTitle'))
+
+// 图标映射
+const iconMap: Record<string, React.ReactNode> = {
+    smile: <SmileOutlined />,
+    heart: <HeartOutlined />,
+    check: <CheckCircleOutlined />,
+    warning: <WarningOutlined />,
+    info: <InfoCircleOutlined />,
+    user: <UserOutlined />,
+}
 
 export interface RendererItemProps {
     item: ComponentItem
@@ -290,15 +314,46 @@ export function RendererItem({ item, allComponents: _allComponents, chartTheme, 
                     </Suspense>
                 )
 
+            case 'flipCountdown':
+                return (
+                    <Suspense fallback={<div style={{ color: '#999', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>加载中...</div>}>
+                        <FlipCountdown props={item.props} />
+                    </Suspense>
+                )
+
             case 'borderBox1':
+                return (
+                    <Suspense fallback={<div style={{ color: '#999', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>加载中...</div>}>
+                        <BorderBox1 props={item.props} />
+                    </Suspense>
+                )
+
             case 'borderBox2':
+                return (
+                    <Suspense fallback={<div style={{ color: '#999', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>加载中...</div>}>
+                        <BorderBox2 props={item.props} />
+                    </Suspense>
+                )
+
             case 'borderBox3':
+                return (
+                    <Suspense fallback={<div style={{ color: '#999', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>加载中...</div>}>
+                        <BorderBox3 props={item.props} />
+                    </Suspense>
+                )
+
+
+            case 'futuristicTitle':
+                return (
+                    <Suspense fallback={<div style={{ color: '#999', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>加载中...</div>}>
+                        <FuturisticTitle props={item.props} />
+                    </Suspense>
+                )
+
             case 'customImageBorder':
             case 'fullscreenButton':
             case 'gradientText':
-            case 'flipCountdown':
-            case 'futuristicTitle':
-                // 装饰组件暂时使用占位符渲染
+                // 其他装饰组件暂时使用占位符渲染
                 return (
                     <div style={{
                         width: '100%',
@@ -381,6 +436,42 @@ export function RendererItem({ item, allComponents: _allComponents, chartTheme, 
                     />
                 )
 
+            // 图标 (Updated)
+            case 'icon': {
+                const iconType = item.props.iconType
+                let IconComp: React.ComponentType | React.ReactNode = null
+
+                // 1. Try AntdIcons by name (e.g. "SearchOutlined")
+                if (iconType && (AntdIcons as any)[iconType]) {
+                    const AntIcon = (AntdIcons as any)[iconType]
+                    IconComp = <AntIcon />
+                }
+                // 2. Fallback to legacy map (e.g. "smile")
+                else if (iconType && iconMap[iconType]) {
+                    IconComp = iconMap[iconType]
+                }
+                // 3. Default
+                else {
+                    IconComp = <SmileOutlined />
+                }
+
+                return (
+                    <div
+                        className="canvas-item-icon"
+                        style={{
+                            fontSize: item.style.fontSize || 32,
+                            color: item.style.color || '#1890ff',
+                            width: '100%',
+                            height: '100%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center'
+                        }}
+                    >
+                        {IconComp}
+                    </div>
+                )
+            }
 
             default:
                 return <div style={{ color: '#999' }}>未知组件类型: {item.type}</div>
