@@ -9,6 +9,7 @@ interface CityMapChartProps {
     chartTitle?: string
     showBuiltinData?: boolean  // 是否显示内置数据
     colorScheme?: 'blue' | 'green' | 'red' | 'purple' | 'orange'  // 颜色主题
+    mapBaseUrl?: string
 }
 
 export default function CityMapChart({
@@ -16,7 +17,8 @@ export default function CityMapChart({
     mapData,
     chartTitle,
     showBuiltinData = true,
-    colorScheme = 'blue'
+    colorScheme = 'blue',
+    mapBaseUrl
 }: CityMapChartProps) {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
@@ -66,7 +68,7 @@ export default function CityMapChart({
             try {
                 // 添加时间戳防止缓存
                 const timestamp = new Date().getTime()
-                const url = `${getMapJsonPath(cityName)}?t=${timestamp}`
+                const url = `${getMapJsonPath(cityName, mapBaseUrl)}?t=${timestamp}`
 
                 console.log(`CityMapChart: Loading map from ${url}`)
 

@@ -1,6 +1,6 @@
 {
   "name": "velo-data-react-render",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "A powerful data visualization renderer for React, supporting charts, 3D effects, and rich UI components",
   "author": "ShutDown",
   "license": "MIT",
@@ -19,9 +19,9 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/velo-data-react-renderer.es.js",
-      "require": "./dist/velo-data-react-renderer.umd.js",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/velo-data-react-renderer.umd.js"
     },
     "./dist/style.css": "./dist/velo-data-react-render.css",
     "./dist/velo-data-react-render.css": "./dist/velo-data-react-render.css",
@@ -52,7 +52,7 @@
     "echarts": "^6.0.0",
     "echarts-for-react": "^3.0.5",
     "three": "^0.182.0",
-    "velo-data-static": "^1.0.1"
+    "velo-data-static": "^1.0.2"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",

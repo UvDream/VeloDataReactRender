@@ -7,9 +7,10 @@ interface MapChartProps {
     mapRegion: string
     mapData?: Array<{ name: string; value: number }>
     chartTitle?: string
+    mapBaseUrl?: string
 }
 
-export default function MapChart({ mapRegion = 'china', mapData, chartTitle }: MapChartProps) {
+export default function MapChart({ mapRegion = 'china', mapData, chartTitle, mapBaseUrl }: MapChartProps) {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
     const [mapReady, setMapReady] = useState(false)
@@ -34,7 +35,7 @@ export default function MapChart({ mapRegion = 'china', mapData, chartTitle }: M
             try {
                 // 添加时间戳防止缓存，这在本地开发环境下非常有用
                 const timestamp = new Date().getTime()
-                const url = `${getMapJsonPath(mapRegion)}?t=${timestamp}`
+                const url = `${getMapJsonPath(mapRegion, mapBaseUrl)}?t=${timestamp}`
 
                 console.log(`MapChart: Loading map from ${url}`)
 
