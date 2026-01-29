@@ -1,6 +1,6 @@
 {
   "name": "velo-data-react-render",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "A powerful data visualization renderer for React, supporting charts, 3D effects, and rich UI components",
   "author": "ShutDown",
   "license": "MIT",

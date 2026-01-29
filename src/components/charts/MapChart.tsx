@@ -25,40 +25,54 @@ export default function MapChart({ mapRegion = 'china', mapData, chartTitle }: M
 
             const regionConfig = getMapRegionByName(mapRegion)
             if (!regionConfig) {
-                setError('未找到地图区域配置')
-                setLoading(false)
-                return
-            }
-
-            // 如果已经加载过，直接使用
-            if (loadedMapsRef.current.has(mapRegion)) {
-                setMapReady(true)
+                console.error(`MapChart: Region config for "${mapRegion}" not found`)
+                setError(`未找到地图区域配置: ${mapRegion}`)
                 setLoading(false)
                 return
             }
 
             try {
-                const url = getMapJsonPath(mapRegion)
-                const response = await fetch(url)
-                
+                // 添加时间戳防止缓存，这在本地开发环境下非常有用
+                const timestamp = new Date().getTime()
+                const url = `${getMapJsonPath(mapRegion)}?t=${timestamp}`
+
+                console.log(`MapChart: Loading map from ${url}`)
+
+                const response = await fetch(url, {
+                    cache: 'no-cache',
+                    headers: {
+                        'Cache-Control': 'no-cache',
+                        'Pragma': 'no-cache'
+                    }
+                })
+
                 if (!response.ok) {
-                    throw new Error(`加载失败: ${response.status}`)
+                    throw new Error(`HTTP 错误! 状态码: ${response.status} (路径: ${url})`)
                 }
-                
+
                 const geoJson = await response.json()
 
                 if (cancelled) return
 
-                // 注册地图
+                // 验证数据是否包含基本 GeoJSON 结构
+                if (!geoJson || !geoJson.type || !geoJson.features) {
+                    throw new Error(`无效的 GeoJSON 数据格式 (路径: ${url})`)
+                }
+
+                console.log(`MapChart: Successfully registered map "${mapRegion}"`, {
+                    features: geoJson.features.length
+                })
+
+                // 注册并重新加载地图
                 echarts.registerMap(mapRegion, geoJson)
                 loadedMapsRef.current.add(mapRegion)
 
                 setMapReady(true)
                 setLoading(false)
-            } catch (err) {
+            } catch (err: any) {
                 if (cancelled) return
                 console.error('地图加载失败:', err)
-                setError('地图数据加载失败')
+                setError(`地图数据加载失败: ${err.message || '未知错误'}`)
                 setLoading(false)
             }
         }
@@ -127,9 +141,9 @@ export default function MapChart({ mapRegion = 'china', mapData, chartTitle }: M
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#999'
+                color: '#4a90e2'
             }}>
-                加载地图中...
+                加载地图数据...
             </div>
         )
     }
@@ -140,11 +154,15 @@ export default function MapChart({ mapRegion = 'china', mapData, chartTitle }: M
                 width: '100%',
                 height: '100%',
                 display: 'flex',
+                flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#ff4d4f'
+                color: '#ff4d4f',
+                padding: '10px',
+                textAlign: 'center'
             }}>
-                {error}
+                <div style={{ fontSize: '24px', marginBottom: '8px' }}>❌</div>
+                <div style={{ wordBreak: 'break-all' }}>{error}</div>
             </div>
         )
     }
@@ -158,7 +176,7 @@ export default function MapChart({ mapRegion = 'china', mapData, chartTitle }: M
             key={mapRegion}
             option={getOption()}
             style={{ width: '100%', height: '100%' }}
-            opts={{ renderer: 'svg' }}
+            opts={{ renderer: 'canvas' }} // 切换到 canvas 渲染器提高复杂地图兼容性
         />
     )
 }
