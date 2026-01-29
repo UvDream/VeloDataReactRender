@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import ReactECharts from 'echarts-for-react'
 import * as echarts from 'echarts'
-import { getMapRegionByName, getDistrictDataByCity, hasDistrictData } from '../../utils/mapData'
+import { getMapRegionByName, getDistrictDataByCity, hasDistrictData, getMapJsonPath } from '../../utils/mapData'
 
 interface CityMapChartProps {
     cityName: string  // 城市名称
@@ -66,7 +66,7 @@ export default function CityMapChart({
             try {
                 // 添加时间戳防止缓存
                 const timestamp = new Date().getTime()
-                const url = `/map/${cityName}.json?t=${timestamp}`
+                const url = `${getMapJsonPath(cityName)}?t=${timestamp}`
 
                 console.log(`CityMapChart: Loading map from ${url}`)
 
