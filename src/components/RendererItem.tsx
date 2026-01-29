@@ -1,5 +1,5 @@
 import { Suspense, lazy, useState, useMemo, useEffect } from 'react'
-import { Button, Table } from 'antd'
+import { Button, Table, Switch, Progress, Tag, Badge, Avatar, Card } from 'antd'
 import {
     SmileOutlined,
     HeartOutlined,
@@ -27,6 +27,7 @@ const BorderBox1 = lazy(() => import('./decorations/BorderBox1'))
 const BorderBox2 = lazy(() => import('./decorations/BorderBox2'))
 const BorderBox3 = lazy(() => import('./decorations/BorderBox3'))
 const FuturisticTitle = lazy(() => import('./decorations/FuturisticTitle'))
+const GradientText = lazy(() => import('./decorations/GradientText'))
 
 // 图标映射
 const iconMap: Record<string, React.ReactNode> = {
@@ -350,9 +351,152 @@ export function RendererItem({ item, allComponents: _allComponents, chartTheme, 
                     </Suspense>
                 )
 
+            case 'gradientText':
+                return (
+                    <Suspense fallback={<div style={{ color: '#999', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>加载中...</div>}>
+                        <GradientText
+                            props={item.props}
+                            style={{
+                                width: '100%',
+                                height: '100%',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center'
+                            }}
+                        />
+                    </Suspense>
+                )
+
+            case 'switch':
+                return (
+                    <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <Switch
+                            checked={item.props.checked}
+                            disabled={item.props.disabled}
+                        />
+                    </div>
+                )
+
+            case 'progress':
+                return (
+                    <div style={{
+                        width: '100%',
+                        height: '100%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        padding: '0 10px',
+                    }}>
+                        <Progress
+                            percent={item.props.percent || 50}
+                            status={item.props.status as any}
+                            strokeColor={item.props.progressStrokeColor || '#3b82f6'}
+                            trailColor={item.props.trailColor || '#333333'}
+                            strokeWidth={item.props.progressStrokeWidth || 12}
+                            showInfo={item.props.showInfo !== false}
+                            format={(percent) => (
+                                <span style={{ color: '#fff', fontSize: '16px', marginLeft: '8px' }}>
+                                    {percent}%
+                                </span>
+                            )}
+                            style={{ width: '100%' }}
+                        />
+                    </div>
+                )
+
+            case 'tag':
+                return (
+                    <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <Tag
+                            closable={item.props.closable || false}
+                            style={{
+                                backgroundColor: item.props.tagColor || item.style.backgroundColor || '#1890ff',
+                                color: item.props.color || item.style.color || '#ffffff',
+                                fontSize: `${item.props.fontSize || 14}px`,
+                                fontWeight: item.props.fontWeight || 'normal',
+                                borderRadius: `${item.props.borderRadius || 4}px`,
+                                borderWidth: `${item.props.borderWidth || 0}px`,
+                                borderStyle: item.props.borderWidth ? 'solid' : 'none',
+                                borderColor: item.props.borderColor || 'transparent',
+                                padding: `${item.props.padding || 4}px 12px`,
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                height: 'auto',
+                                margin: 0,
+                                // 强制覆盖 antd 默认边框和背景，确保 json 配置生效
+                                border: (item.props.borderWidth && item.props.borderWidth > 0)
+                                    ? `${item.props.borderWidth}px ${item.props.borderStyle || 'solid'} ${item.props.borderColor || 'transparent'}`
+                                    : 'none'
+                            }}
+                        >
+                            {item.props.content || '标签'}
+                        </Tag>
+                    </div>
+                )
+
+            case 'badge':
+                return (
+                    <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <Badge
+                            count={item.props.count === undefined ? 5 : item.props.count}
+                            dot={item.props.dot}
+                            status={item.props.status}
+                            color={item.props.badgeColor || '#ff4d4f'}
+                            offset={[0, 0]}
+                        >
+                            <div style={{
+                                width: 40,
+                                height: 40,
+                                background: 'rgba(255,255,255,0.2)',
+                                borderRadius: 8,
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center'
+                            }} />
+                        </Badge>
+                    </div>
+                )
+
+            case 'avatar':
+                return (
+                    <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <Avatar
+                            size={item.style.width < item.style.height ? item.style.width : item.style.height}
+                            icon={<UserOutlined />}
+                            src={item.props.src}
+                            shape={item.props.shape || 'circle'}
+                        />
+                    </div>
+                )
+
+            case 'card':
+                return (
+                    <Card
+                        size="small"
+                        title={item.props.chartTitle || "卡片标题"}
+                        bordered={item.props.bordered !== false}
+                        style={{
+                            width: '100%',
+                            height: '100%',
+                            backgroundColor: item.props.backgroundColor || 'rgba(255,255,255,0.05)',
+                            color: item.props.color || '#fff',
+                            borderColor: item.props.borderColor || 'rgba(255,255,255,0.1)'
+                        }}
+                        headStyle={{
+                            color: item.props.titleColor || '#fff',
+                            borderBottom: '1px solid rgba(255,255,255,0.1)'
+                        }}
+                        bodyStyle={{
+                            color: item.props.color || '#fff',
+                            padding: item.props.padding || 12
+                        }}
+                    >
+                        {item.props.content || '卡片内容'}
+                    </Card>
+                )
+
             case 'customImageBorder':
             case 'fullscreenButton':
-            case 'gradientText':
                 // 其他装饰组件暂时使用占位符渲染
                 return (
                     <div style={{

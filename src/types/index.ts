@@ -194,6 +194,12 @@ export interface ComponentProps {
     tagColor?: string
     closable?: boolean
     icon?: string
+    badgeColor?: string // Badge specific
+
+    // 徽标/状态共通
+    count?: number
+    dot?: boolean
+    status?: 'success' | 'processing' | 'default' | 'error' | 'warning'
 
     // 图片属性
     src?: string
@@ -241,6 +247,10 @@ export interface ComponentProps {
 
     // 进度条
     percent?: number
+    progressStrokeColor?: string
+    trailColor?: string
+    progressStrokeWidth?: number
+    showInfo?: boolean
 
     // 表格属性
     tableColumns?: Array<{ title: string; dataIndex: string; key: string }>
@@ -345,6 +355,10 @@ export interface ComponentProps {
     // 地图属性
     mapRegion?: string // 地图区域：china, beijing, shanghai 等（支持省份和城市）
     mapData?: Array<{ name: string; value: number }> // 地图数据
+
+    // 通用外框/卡片
+    bordered?: boolean
+    shape?: 'circle' | 'square'
 
     // 城市地图属性
     provinceName?: string // 省份名称（旧版本兼容）
